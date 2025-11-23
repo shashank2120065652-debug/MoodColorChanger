@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Color Changer</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    transition: background-color 0.5s ease;
+    color: white;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #222;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+  }
+
+  #moodTextInput {
+    padding: 12px;
+    width: 90%;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    outline: none;
+  }
+
+  #suggestedMood {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2 style="color:#fff;">Type Your Mood or Color</h2>
+
+  <input type="text" id="moodTextInput" 
+         placeholder="Type happy, stressed, blue, pink, etc..." 
+         oninput="changeFromInput()">
+
+  <p id="suggestedMood">Waiting for input...</p>
+</div>
+
+<script>
+function changeFromInput() {
+  let text = document.getElementById("moodTextInput").value.toLowerCase();
+  let msg = document.getElementById("suggestedMood");
+
+  // ❤️ Mood Dictionary
+  const moods = {
+    happy: ["#f1c40f", "You seem happy! 😊"],
+    joyful: ["#f1c40f", "Feeling joyful! 😄"],
+    sad: ["#3498db", "Feeling sad 💙"],
+    relaxed: ["#76D7C4", "Relax and breathe 😌"],
+    angry: ["#e74c3c", "You seem angry 😡"],
+    tired: ["#95a5a6", "Take some rest 😴"],
+    bored: ["#d2b4de", "Feeling bored 😶‍🌫️"],
+    motivated: ["#2ecc71", "Stay motivated 💪"],
+    stressed: ["#c0392b", "Don't stress too much 😣"],
+    love: ["#ff6b81", "Aww you're in love ❤️"],
+    lonely: ["#7f8c8d", "You're not alone 💙"],
+    creative: ["#9b59b6", "Get creative! 🎨"]
+  };
+
+  // 🎨 If input matches a mood
+  for (let mood in moods) {
+    if (text.includes(mood)) {
+      document.body.style.backgroundColor = moods[mood][0];
+      msg.textContent = moods[mood][1];
+      return;
+    }
+  }
+
+  // 🎨 If input is a valid color (like red, green, yellow)
+  if (isColor(text)) {
+    document.body.style.backgroundColor = text;
+    msg.textContent = `Color changed to ${text}`;
+    return;
+  }
+
+  // Default
+  document.body.style.backgroundColor = "#222";
+  msg.textContent = "Waiting for input...";
+}
+
+// ✔ Function to check if typed text is a real color
+function isColor(value) {
+  let s = new Option().style;
+  s.color = value;
+  return s.color !== '';
+}
+</script>
+
+</body>
+</html>
